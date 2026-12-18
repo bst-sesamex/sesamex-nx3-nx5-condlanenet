@@ -1,0 +1,67 @@
+# BSTNNX 8.3.1 compile config for model/a1000/condlanenet-resnet18-lane-a1000/
+# Run from conversion/:  bstnnx_run --config configs/a1000/condlanenet-resnet18-lane-a1000/lane.yaml
+DSP_int16_priority: true
+EDP_int16_priority: true
+GEMM_int16_priority: true
+accuracy_level: 2
+auto_dal.dal_model: true
+auto_dal.tuning_mode: all
+calibration_method: percentile_0.9999
+convert_concat_to_edp: all
+device_engine: A1000B0
+enable_dsp_custom: false
+enable_static_dag: true
+inputs:
+- data_reader_method: image_folder_data_reader
+  input_data_set_path: ./calibration_images/culane
+  name: input
+  image_process_config:
+    source_image_format: BGR
+    target_image_format: BGR
+    mean:
+    - 75.3
+    - 76.6
+    - 77.6
+    scale:
+    - 0.019775390625
+    - 0.0185546875
+    - 0.018310546875
+license_free: true
+merge_output_convs: false
+model_name: condlanenet-resnet18-lane
+model_path: ./assets/condlanenet-resnet18-lane/condlanenet-resnet18-lane.onnx
+net_batch_size: 1
+no_convert_matmul_gemm_to_conv: all
+optimization_passes_config:
+  remove:
+  - fuse_lonely_arith_with_conv
+  - fuse_conv_add
+priority_range: 100-700, 1500
+quantization_method: weight_perchannel
+result_dir: ./output/condlanenet-resnet18-lane-a1000
+resume: false
+save_output_level: 1
+size_limit: 200
+skip_load_check: true
+tensor_order:
+  input: WHD
+stage:
+- priority: 100
+  stage_name: pre_processing_stage
+- priority: 200
+  stage_name: graph_optimization_stage
+- priority: 250
+  stage_name: model_solidation_stage
+- priority: 300
+  stage_name: quantization_stage
+- priority: 400
+  stage_name: graph_partition_stage
+- priority: 500
+  stage_name: section_binding_stage
+- priority: 600
+  stage_name: code_generation_stage
+- priority: 700
+  stage_name: code_compilation_stage
+- priority: 1500
+  stage_name: userland_stage
+user_auto_test: false

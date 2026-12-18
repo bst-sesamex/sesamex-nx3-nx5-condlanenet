@@ -1,0 +1,246 @@
+# Model index of this branch: task -> model -> chip -> package directories, with per-file SHA256.
+# Used by tools/zoo.py (list / verify / smoke / bench / chain).
+schema_version: 1
+repo: sesamex-nx3-nx5-condlanenet
+platform_group: nx3-nx5
+branch: bstnnx-8.3.1
+bstnnx:
+  version: 8.3.1
+  comp_version: 8.3.1-de1720ad
+runtime:
+  a1000:
+    libbsnnrt: 0.13.0
+    bstnpu: 0.1.5
+    pybsnn: 0.2.0+0.13.0
+    os: 2.1.0_20261117-001338_371859
+  c1200:
+    libbsnnrt: 0.13.0
+    bstnpu: 0.2.3
+    pybsnn: 0.2.0+0.13.0
+    os: V2.1.1_20261210-224245_391612
+license:
+  code: MIT
+  third_party:
+  - component: Model code and weights
+    source: aliyun/conditional-lane-detection
+    url: https://github.com/aliyun/conditional-lane-detection
+    license: Apache-2.0
+conversion_inputs:
+  included:
+  - path: conversion/assets/condlanenet-resnet101-lane/condlanenet-resnet101-lane.onnx
+    size: 198468459
+    sha256: fd835a32a0321fa713ff7d6835876972046562561fcae81d6586e4ff4ae56e09
+  - path: conversion/assets/condlanenet-resnet18-lane/condlanenet-resnet18-lane.onnx
+    size: 47638084
+    sha256: 73cc74fc45f255d07985e63e1112b23a99cc4ff55ad1d1cb29ecdbdce2c96a7a
+  - path: conversion/assets/condlanenet-resnet34-lane/condlanenet-resnet34-lane.onnx
+    size: 88066138
+    sha256: 5168739792d49459837b08ef8797560077a4cccc80d24064661f16b3114ee65b
+  not_included: []
+tasks:
+  lane:
+  - condlanenet-resnet18-lane
+  - condlanenet-resnet34-lane
+  - condlanenet-resnet101-lane
+models:
+  condlanenet-resnet18-lane:
+    task: lane
+    chips:
+      a1000:
+        parts:
+        - package: condlanenet-resnet18-lane-a1000
+          stage: null
+          path: model/a1000/condlanenet-resnet18-lane-a1000
+          config: conversion/configs/a1000/condlanenet-resnet18-lane-a1000/lane.yaml
+          benchmark: benchmarks/a1000/condlanenet-resnet18-lane-a1000/lane.md
+          model_uid: 37044572
+          inputs:
+          - name: input
+            shape:
+            - 1
+            - 3
+            - 320
+            - 800
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 832
+            - 320
+            - 3
+            - 1
+          n_outputs: 3
+          size: 12234343
+          files:
+            condlanenet-resnet18-lane.ModelGraph.bin: 1651a2498a73b377db8f393802a8ef58a4f4e9e3faf218708b6f9eec94a7610b
+            condlanenet-resnet18-lane.ModelGraph.bin.txt: 280b7433411f639aa9e1acb378f6e6947e41f080ced9fd35773daf065c0646a1
+            condlanenet-resnet18-lane.meta: a5da4cb9ccd79b54f0a000af0a060d0c1166df6520b4a9cb30b26ebaf2d7d690
+            condlanenet-resnet18-lane.sdag.bin: 0c2126b96b607cc21683d30ad89e82d5a9c699a582753f55f62766e5689b1df4
+            weights.bin: 65bdae79032780380d31fe773983d794254f8937406974c9f2bd8ad3488377aa
+          board_status: supported
+      c1200:
+        parts:
+        - package: condlanenet-resnet18-lane-c1200
+          stage: null
+          path: model/c1200/condlanenet-resnet18-lane-c1200
+          config: conversion/configs/c1200/condlanenet-resnet18-lane-c1200/lane.yaml
+          benchmark: benchmarks/c1200/condlanenet-resnet18-lane-c1200/lane.md
+          model_uid: 1739726504
+          inputs:
+          - name: input
+            shape:
+            - 1
+            - 3
+            - 320
+            - 800
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 832
+            - 320
+            - 3
+            - 1
+          n_outputs: 3
+          size: 12219407
+          files:
+            condlanenet-resnet18-lane.ModelGraph.bin: 91b4d6892b2972aadab6c3f99bbfa4768986c45fe27ae7eee88c23af480771bf
+            condlanenet-resnet18-lane.ModelGraph.bin.txt: a3e5dd32deec8755ebb8de607dd52201087def8ad4da3313af8e7d6697cc737e
+            condlanenet-resnet18-lane.meta: 03db1ef4d41f4648801b96f430ab54f237889c2ad62446b38ae5de7f8575f77f
+            condlanenet-resnet18-lane.sdag.bin: 24b09e7a8d689533d020f6a4790956c589a55708834c74d929d92b06cc30c68f
+            weights.bin: 3f2155c41e71d55fc52565251ad20af6c28e40f28814e9f6c3b82d0093ca8b4f
+          board_status: supported
+  condlanenet-resnet34-lane:
+    task: lane
+    chips:
+      a1000:
+        parts:
+        - package: condlanenet-resnet34-lane-a1000
+          stage: null
+          path: model/a1000/condlanenet-resnet34-lane-a1000
+          config: conversion/configs/a1000/condlanenet-resnet34-lane-a1000/lane.yaml
+          benchmark: benchmarks/a1000/condlanenet-resnet34-lane-a1000/lane.md
+          model_uid: 1728299475
+          inputs:
+          - name: input
+            shape:
+            - 1
+            - 3
+            - 320
+            - 800
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 832
+            - 320
+            - 3
+            - 1
+          n_outputs: 3
+          size: 22411215
+          files:
+            condlanenet-resnet34-lane.ModelGraph.bin: 55921eab31b9bb88a1992abdf295bdba0c842704a21f7fe0808501afcc17ca21
+            condlanenet-resnet34-lane.ModelGraph.bin.txt: be0bd4504d0cb3145dfb425a49b3f4c9e962b6b00509bf2b88921d7fe13ca5c6
+            condlanenet-resnet34-lane.meta: 6a9db00fa21ba0c4d2d0d5231b2de298e98bbb09154ed6211effbc2cab47c0cd
+            condlanenet-resnet34-lane.sdag.bin: e2e2468dc3d78ec01e3ad0e8d409ae31a2fd8b1cfa75ae187706165571d2ae7b
+            weights.bin: 8473cfd785032c5cdbb449a1ee1b1984719dbdef37d1e8e7ba44f69adce01356
+          board_status: supported
+      c1200:
+        parts:
+        - package: condlanenet-resnet34-lane-c1200
+          stage: null
+          path: model/c1200/condlanenet-resnet34-lane-c1200
+          config: conversion/configs/c1200/condlanenet-resnet34-lane-c1200/lane.yaml
+          benchmark: benchmarks/c1200/condlanenet-resnet34-lane-c1200/lane.md
+          model_uid: 2507510968
+          inputs:
+          - name: input
+            shape:
+            - 1
+            - 3
+            - 320
+            - 800
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 832
+            - 320
+            - 3
+            - 1
+          n_outputs: 3
+          size: 22396277
+          files:
+            condlanenet-resnet34-lane.ModelGraph.bin: 1f176adef1c3793001d392453c335b10946a1c7ae9e8312d260eccafd3f692d1
+            condlanenet-resnet34-lane.ModelGraph.bin.txt: 58fdbb4acbe70c10d4e3176a9d2ab05b7a85284753abee9c84e1a93808772f8b
+            condlanenet-resnet34-lane.meta: b848c1a534f277e706fc29960d44d8c5db1eeeb2b31cd9bcbe4a2e324b4f59b8
+            condlanenet-resnet34-lane.sdag.bin: e4e7ca6f2d1b736c1a11c4002136bd6e482050d893818ec3fda247e8691a1d79
+            weights.bin: 556e1b8a8cdd413311281d72275c5b6ea484d543adcad07770f670792882b5f5
+          board_status: supported
+  condlanenet-resnet101-lane:
+    task: lane
+    chips:
+      a1000:
+        parts:
+        - package: condlanenet-resnet101-lane-a1000
+          stage: null
+          path: model/a1000/condlanenet-resnet101-lane-a1000
+          config: conversion/configs/a1000/condlanenet-resnet101-lane-a1000/lane.yaml
+          benchmark: benchmarks/a1000/condlanenet-resnet101-lane-a1000/lane.md
+          model_uid: 1751513784
+          inputs:
+          - name: input
+            shape:
+            - 1
+            - 3
+            - 320
+            - 800
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 832
+            - 320
+            - 3
+            - 1
+          n_outputs: 3
+          size: 50971741
+          files:
+            condlanenet-resnet101-lane.ModelGraph.bin: 26593f557003886f4196d78d570aac5ac46ee8818a6009252bcac82b71cf2fa3
+            condlanenet-resnet101-lane.ModelGraph.bin.txt: 9b0c0811c215688316da1075e9870672dc5eb432b097c7235186da8dbd55dbdd
+            condlanenet-resnet101-lane.meta: 2ebfa02e694416e7bc278a317423b076c009a9e88eb608d2bb611d0d2828788a
+            condlanenet-resnet101-lane.sdag.bin: c6e7d1edba1f2323c2f55453cc79d1c49ec272811ada38f128cd3a06cd300a8c
+            weights.bin: 1df7ae0bc1cf660c2af63f29846eb580512572a88e89d4aa756be2dfb5951bf7
+          board_status: supported
+      c1200:
+        parts:
+        - package: condlanenet-resnet101-lane-c1200
+          stage: null
+          path: model/c1200/condlanenet-resnet101-lane-c1200
+          config: conversion/configs/c1200/condlanenet-resnet101-lane-c1200/lane.yaml
+          benchmark: benchmarks/c1200/condlanenet-resnet101-lane-c1200/lane.md
+          model_uid: 1633819767
+          inputs:
+          - name: input
+            shape:
+            - 1
+            - 3
+            - 320
+            - 800
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 832
+            - 320
+            - 3
+            - 1
+          n_outputs: 3
+          size: 50944501
+          files:
+            condlanenet-resnet101-lane.ModelGraph.bin: df2d1a60c53dbb379e0c412234ffa0b4a5c66be4326fdebdd46a51513dc9581a
+            condlanenet-resnet101-lane.ModelGraph.bin.txt: a930a739ac356ef38cc01f5ac76629285c0266a37ee845126d335c7df55ab931
+            condlanenet-resnet101-lane.meta: db0b4f2a29685e83659b0bcd1538d7ca708ab535127c0a78035bb6ff8c4e0644
+            condlanenet-resnet101-lane.sdag.bin: 71d3117acc7353859dc8ebc0963d23311d57eb432504463e28140dd3eb38f8fd
+            weights.bin: b09148aaead4478b27abbc264e7dbb2835acc8debd64e6125b9e390a0eb7c629
+          board_status: supported
