@@ -19,11 +19,11 @@ bstnnx_run --config configs/c1200/condlanenet-resnet101-lane-c1200/lane.yaml
 
 ## Compile configs
 
-| Chip | Package | Config | Float model (`model_path`) | Included | Calibration input |
+| Platform | Package | Config | Float model (`model_path`) | Included | Calibration input |
 |-|-|-|-|-|-|
-| A1000 | `condlanenet-resnet18-lane-a1000` | [configs/a1000/condlanenet-resnet18-lane-a1000/lane.yaml](configs/a1000/condlanenet-resnet18-lane-a1000/lane.yaml) | `./assets/condlanenet-resnet18-lane/condlanenet-resnet18-lane.onnx` | Yes | `./calibration_images/culane` |
-| C1200 | `condlanenet-resnet18-lane-c1200` | [configs/c1200/condlanenet-resnet18-lane-c1200/lane.yaml](configs/c1200/condlanenet-resnet18-lane-c1200/lane.yaml) | `./assets/condlanenet-resnet18-lane/condlanenet-resnet18-lane.onnx` | Yes | `./calibration_images/culane` |
-| A1000 | `condlanenet-resnet34-lane-a1000` | [configs/a1000/condlanenet-resnet34-lane-a1000/lane.yaml](configs/a1000/condlanenet-resnet34-lane-a1000/lane.yaml) | `./assets/condlanenet-resnet34-lane/condlanenet-resnet34-lane.onnx` | Yes | `./calibration_images/culane` |
-| C1200 | `condlanenet-resnet34-lane-c1200` | [configs/c1200/condlanenet-resnet34-lane-c1200/lane.yaml](configs/c1200/condlanenet-resnet34-lane-c1200/lane.yaml) | `./assets/condlanenet-resnet34-lane/condlanenet-resnet34-lane.onnx` | Yes | `./calibration_images/culane` |
-| A1000 | `condlanenet-resnet101-lane-a1000` | [configs/a1000/condlanenet-resnet101-lane-a1000/lane.yaml](configs/a1000/condlanenet-resnet101-lane-a1000/lane.yaml) | `./assets/condlanenet-resnet101-lane/condlanenet-resnet101-lane.onnx` | Yes | `./calibration_images/culane` |
-| C1200 | `condlanenet-resnet101-lane-c1200` | [configs/c1200/condlanenet-resnet101-lane-c1200/lane.yaml](configs/c1200/condlanenet-resnet101-lane-c1200/lane.yaml) | `./assets/condlanenet-resnet101-lane/condlanenet-resnet101-lane.onnx` | Yes | `./calibration_images/culane` |
+| NX-3000-D008-M | `condlanenet-resnet18-lane-a1000` | [configs/a1000/condlanenet-resnet18-lane-a1000/lane.yaml](configs/a1000/condlanenet-resnet18-lane-a1000/lane.yaml) | `./assets/condlanenet-resnet18-lane/condlanenet-resnet18-lane.onnx` | Yes | `./calibration_images/culane` |
+| NX-5000-D016-M | `condlanenet-resnet18-lane-c1200` | [configs/c1200/condlanenet-resnet18-lane-c1200/lane.yaml](configs/c1200/condlanenet-resnet18-lane-c1200/lane.yaml) | `./assets/condlanenet-resnet18-lane/condlanenet-resnet18-lane.onnx` | Yes | `./calibration_images/culane` |
+| NX-3000-D008-M | `condlanenet-resnet34-lane-a1000` | [configs/a1000/condlanenet-resnet34-lane-a1000/lane.yaml](configs/a1000/condlanenet-resnet34-lane-a1000/lane.yaml) | `./assets/condlanenet-resnet34-lane/condlanenet-resnet34-lane.onnx` | Yes | `./calibration_images/culane` |
+| NX-5000-D016-M | `condlanenet-resnet34-lane-c1200` | [configs/c1200/condlanenet-resnet34-lane-c1200/lane.yaml](configs/c1200/condlanenet-resnet34-lane-c1200/lane.yaml) | `./assets/condlanenet-resnet34-lane/condlanenet-resnet34-lane.onnx` | Yes | `./calibration_images/culane` |
+| NX-3000-D008-M | `condlanenet-resnet101-lane-a1000` | [configs/a1000/condlanenet-resnet101-lane-a1000/lane.yaml](configs/a1000/condlanenet-resnet101-lane-a1000/lane.yaml) | `./assets/condlanenet-resnet101-lane/condlanenet-resnet101-lane.onnx` | Yes | `./calibration_images/culane` |
+| NX-5000-D016-M | `condlanenet-resnet101-lane-c1200` | [configs/c1200/condlanenet-resnet101-lane-c1200/lane.yaml](configs/c1200/condlanenet-resnet101-lane-c1200/lane.yaml) | `./assets/condlanenet-resnet101-lane/condlanenet-resnet101-lane.onnx` | Yes | `./calibration_images/culane` |
